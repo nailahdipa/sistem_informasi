@@ -4,14 +4,24 @@
 
 <div class="mb-4">
 
-<h3 class="mb-1">Ajukan Dokumen</h3>
+    <h3 class="mb-1">Ajukan Dokumen</h3>
 
-<p class="text-muted mb-0">
-Isi form berikut untuk mengajukan dokumen perusahaan.
-</p>
+    <p class="text-muted mb-0">
+        Isi form berikut untuk mengajukan dokumen perusahaan.
+    </p>
 
 </div>
 
+<!-- Tampilkan Error Validasi -->
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
 <form action="/izin/store" method="POST" enctype="multipart/form-data">
 
@@ -19,116 +29,122 @@ Isi form berikut untuk mengajukan dokumen perusahaan.
 
 <div class="card">
 
-<div class="card-body">
+    <div class="card-body">
 
-<div class="row">
+        <div class="row">
 
+            <!-- PERUSAHAAN -->
+            <div class="col-md-6 mb-3">
 
-<div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">
+                    Perusahaan
+                </label>
 
-<label class="form-label fw-semibold">
-Perusahaan
-</label>
+                <select name="perusahaan_id" class="form-control" required>
 
-<select name="perusahaan_id" class="form-control" required>
+                    <option value="">
+                        -- Pilih Perusahaan --
+                    </option>
 
-<option value="">
--- Pilih Perusahaan --
-</option>
+                    @foreach($perusahaan as $p)
 
-@foreach($perusahaan as $p)
+                        <option value="{{ $p->id }}">
+                            {{ $p->nama_perusahaan }}
+                        </option>
 
-<option value="{{ $p->id }}">
-{{ $p->nama_perusahaan }}
-</option>
+                    @endforeach
 
-@endforeach
+                </select>
 
-</select>
-
-</div>
-
-
-<div class="col-md-6 mb-3">
-
-<label class="form-label fw-semibold">
-Jenis Dokumen
-</label>
-
-<input type="text"
-name="jenis_izin"
-class="form-control"
-placeholder="Masukkan jenis dokumen"
-required>
-
-</div>
+            </div>
 
 
-<div class="col-md-6 mb-3">
+            <!-- JENIS DOKUMEN (DROPDOWN) -->
+            <div class="col-md-6 mb-3">
 
-<label class="form-label fw-semibold">
-Nomor Dokumen
-</label>
+                <label class="form-label fw-semibold">
+                    Jenis Dokumen
+                </label>
 
-<input type="text"
-name="nomor_izin"
-class="form-control"
-placeholder="Masukkan nomor dokumen"
-required>
+            <select name="jenis_izin" class="form-control" required>
+                <option value="">-- Pilih Jenis Dokumen --</option>
+                <option value="Izin Industri Kapal dan Perahu">Izin Industri Kapal dan Perahu</option>
+                <option value="Izin Konstruksi Bangunan Sipil Minyak dan Gas Bumi">Izin Konstruksi Bangunan Sipil Minyak dan Gas Bumi</option>
+                <option value="Izin Industri Barang Dari Plastik Untuk Pengemasan">Izin Industri Barang Dari Plastik Untuk Pengemasan</option>
+                <option value="Izin Industri Perlengkapan Komputer">Izin Industri Perlengkapan Komputer</option>
+            </select>
 
-</div>
+            </div>
 
+            <!-- NOMOR DOKUMEN -->
+            <div class="col-md-6 mb-3">
 
-<div class="col-md-6 mb-3">
+                <label class="form-label fw-semibold">
+                    Nomor Dokumen
+                </label>
 
-<label class="form-label fw-semibold">
-Tanggal Pengajuan
-</label>
+                <input type="text"
+                       name="nomor_izin"
+                       class="form-control"
+                       placeholder="Masukkan nomor dokumen"
+                       required>
 
-<input type="date"
-name="tanggal_pengajuan"
-class="form-control"
-required>
-
-</div>
-
-
-<div class="col-md-12 mb-4">
-
-<label class="form-label fw-semibold">
-Upload Dokumen PDF
-</label>
-
-<input type="file"
-name="file_dokumen"
-class="form-control"
-accept="application/pdf"
-required>
-
-<small class="text-muted">
-File dokumen wajib dalam format PDF dengan ukuran maksimal 2MB.
-</small>
-
-</div>
-
-</div>
+            </div>
 
 
-<div class="d-flex gap-2">
+            <!-- TANGGAL PENGAJUAN -->
+            <div class="col-md-6 mb-3">
 
-<button class="btn btn-success px-4">
-<i class="bi bi-upload me-1"></i>
-Ajukan Dokumen
-</button>
+                <label class="form-label fw-semibold">
+                    Tanggal Pengajuan
+                </label>
 
-<a href="/izin" class="btn btn-secondary px-4">
-<i class="bi bi-arrow-left me-1"></i>
-Kembali
-</a>
+                <input type="date"
+                       name="tanggal_pengajuan"
+                       class="form-control"
+                       required>
 
-</div>
+            </div>
 
-</div>
+
+            <!-- UPLOAD DOKUMEN -->
+            <div class="col-md-12 mb-4">
+
+                <label class="form-label fw-semibold">
+                    Upload Dokumen PDF
+                </label>
+
+                <input type="file"
+                       name="file_dokumen"
+                       class="form-control"
+                       accept="application/pdf"
+                       required>
+
+                <small class="text-muted">
+                    File dokumen wajib dalam format PDF dengan ukuran maksimal 2MB.
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+        <div class="d-flex gap-2">
+
+            <button class="btn btn-success px-4">
+                <i class="bi bi-upload me-1"></i>
+                Ajukan Dokumen
+            </button>
+
+            <a href="/izin" class="btn btn-secondary px-4">
+                <i class="bi bi-arrow-left me-1"></i>
+                Kembali
+            </a>
+
+        </div>
+
+    </div>
 
 </div>
 
